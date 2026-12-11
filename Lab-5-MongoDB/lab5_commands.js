@@ -2,20 +2,22 @@
 // Laboratory 5: MongoDB
 // Name   : Henry Taylee
 // Course : BSIT
-// Server : Local MongoDB (mongodb://127.0.0.1:27017)
+// Server : Local MongoDB 9.0.9 (mongodb://127.0.0.1:27017)
 // File   : lab5_commands.js
 //
-// Run with:  mongosh --file lab5_commands.js
+// Run interactively:  mongosh
+// Run as a file    :  mongosh --file lab5_commands.js
 // =====================================================================
 
 // ---------------------------------------------------------------------
 // STEP 1 - Create the database and collection
 // MongoDB creates a database or collection the first time data is stored.
 // ---------------------------------------------------------------------
-use school
+// In the interactive shell you can type:  use school
+// Inside a .js file the equivalent call is use("school").
+use("school")
 db.createCollection("students")
 /* OUTPUT
-   switched to db school
    { ok: 1 }
 */
 
@@ -32,7 +34,10 @@ db.students.insertOne({
   address: { city: "San Pablo", province: "Laguna" }
 })
 /* OUTPUT
-   { acknowledged: true, insertedId: ObjectId('...') }
+   {
+     acknowledged: true,
+     insertedId: ObjectId('6b1c0bee339929ae5b53e64f')
+   }
 */
 
 db.students.insertMany([
@@ -56,7 +61,20 @@ db.students.insertMany([
     address: { city: "Sto. Tomas", province: "Batangas" } }
 ])
 /* OUTPUT
-   { acknowledged: true, insertedIds: { '0': ObjectId('...'), ... } }
+   {
+     acknowledged: true,
+     insertedIds: {
+       '0': ObjectId('6b1c0bee339929ae5b53e650'),
+       '1': ObjectId('6b1c0bee339929ae5b53e651'),
+       '2': ObjectId('6b1c0bee339929ae5b53e652'),
+       '3': ObjectId('6b1c0bee339929ae5b53e653'),
+       '4': ObjectId('6b1c0bee339929ae5b53e654'),
+       '5': ObjectId('6b1c0bee339929ae5b53e655'),
+       '6': ObjectId('6b1c0bee339929ae5b53e656'),
+       '7': ObjectId('6b1c0bee339929ae5b53e657'),
+       '8': ObjectId('6b1c0bee339929ae5b53e658')
+     }
+   }
 */
 
 db.students.countDocuments()
@@ -75,13 +93,21 @@ db.students.find(
   { _id: 0, name: 1, age: 1, course: 1 }
 ).sort({ name: 1 })
 /* OUTPUT
-   (4 documents, name A-Z)
+   [
+     { name: 'Ana Reyes', age: 20, course: 'BSIT' },
+     { name: 'Maria Santos', age: 19, course: 'BSIT' },
+     { name: 'Paolo Rivera', age: 19, course: 'BSIT' },
+     { name: 'Rico Aquino', age: 19, course: 'BSIT' }
+   ]
 */
 
 // Sort by age descending, then name ascending to break ties, limit to 2.
 db.students.find({}, { _id: 0, name: 1, age: 1 }).sort({ age: -1, name: 1 }).limit(2)
 /* OUTPUT
-   (2 oldest students)
+   [
+     { name: 'Kim Torres', age: 22 },
+     { name: 'Jenny Cruz', age: 21 }
+   ]
 */
 
 // ---------------------------------------------------------------------
@@ -93,7 +119,14 @@ db.students.find(
   { _id: 0, name: 1, course: 1 }
 )
 /* OUTPUT
-   (6 documents)
+   [
+     { name: 'Juan Dela Cruz', course: 'BSCS' },
+     { name: 'Mark Garcia', course: 'BSIS' },
+     { name: 'Liza Mendoza', course: 'BSCS' },
+     { name: 'Kim Torres', course: 'BSIS' },
+     { name: 'Carla Bautista', course: 'BSCS' },
+     { name: 'Jenny Cruz', course: 'BSIS' }
+   ]
 */
 
 // $or - age below 19 OR first grade at least 95
@@ -102,13 +135,17 @@ db.students.find(
   { _id: 0, name: 1, age: 1, grades: 1 }
 )
 /* OUTPUT
-   (3 documents)
+   [
+     { name: 'Juan Dela Cruz', age: 18, grades: [ 85, 80, 78 ] },
+     { name: 'Ana Reyes', age: 20, grades: [ 95, 93, 97 ] },
+     { name: 'Liza Mendoza', age: 18, grades: [ 88, 91, 86 ] }
+   ]
 */
 
 // $regex - names that start with the letter M
 db.students.find({ name: { $regex: /^M/ } }, { _id: 0, name: 1 })
 /* OUTPUT
-   (2 documents)
+   [ { name: 'Maria Santos' }, { name: 'Mark Garcia' } ]
 */
 
 // ---------------------------------------------------------------------
@@ -120,8 +157,13 @@ db.students.updateOne(
   { $set: { "address.city": "Los Banos" } }
 )
 /* OUTPUT
-   { acknowledged: true, insertedId: null, matchedCount: 1,
-     modifiedCount: 1, upsertedCount: 0 }
+   {
+     acknowledged: true,
+     insertedId: null,
+     matchedCount: 1,
+     modifiedCount: 1,
+     upsertedCount: 0
+   }
 */
 
 // $push - add a value to an array field (creates "honors" on that document)
@@ -130,14 +172,25 @@ db.students.updateOne(
   { $push: { honors: "Dean's Lister" } }
 )
 /* OUTPUT
-   { acknowledged: true, matchedCount: 1, modifiedCount: 1, ... }
+   {
+     acknowledged: true,
+     insertedId: null,
+     matchedCount: 1,
+     modifiedCount: 1,
+     upsertedCount: 0
+   }
 */
 
 // $inc - add 1 to the age of every BSIT student
 db.students.updateMany({ course: "BSIT" }, { $inc: { age: 1 } })
 /* OUTPUT
-   { acknowledged: true, insertedId: null, matchedCount: 4,
-     modifiedCount: 4, upsertedCount: 0 }
+   {
+     acknowledged: true,
+     insertedId: null,
+     matchedCount: 4,
+     modifiedCount: 4,
+     upsertedCount: 0
+   }
 */
 
 // ---------------------------------------------------------------------
@@ -149,7 +202,13 @@ db.students.insertMany([
   { name: "Temp Two", age: 17, course: "TEST", grades: [0] }
 ])
 /* OUTPUT
-   { acknowledged: true, insertedIds: { '0': ObjectId('...'), '1': ObjectId('...') } }
+   {
+     acknowledged: true,
+     insertedIds: {
+       '0': ObjectId('6b1c0bee339929ae5b53e659'),
+       '1': ObjectId('6b1c0bee339929ae5b53e65a')
+     }
+   }
 */
 
 db.students.deleteOne({ name: "Temp One" })
@@ -174,7 +233,11 @@ db.students.aggregate([
   { $sort: { courseAverage: -1 } }
 ])
 /* OUTPUT
-   (one row per course, highest average first)
+   [
+     { _id: 'BSCS', courseAverage: 87, students: 3 },
+     { _id: 'BSIT', courseAverage: 84.5, students: 4 },
+     { _id: 'BSIS', courseAverage: 82.8888888888889, students: 3 }
+   ]
 */
 
 // ---------------------------------------------------------------------
@@ -183,8 +246,10 @@ db.students.aggregate([
 // BEFORE the index: full collection scan
 db.students.find({ name: "Ana Reyes" }).explain("executionStats")
 /* OUTPUT
-   winningPlan.stage : COLLSCAN
+   stage             : COLLSCAN
+   nReturned         : 1
    totalDocsExamined : 10
+   totalKeysExamined : 0
 */
 
 db.students.createIndex({ name: 1 })
@@ -195,8 +260,11 @@ db.students.createIndex({ name: 1 })
 // AFTER the index: index scan
 db.students.find({ name: "Ana Reyes" }).explain("executionStats")
 /* OUTPUT
-   winningPlan.stage : FETCH -> inputStage IXSCAN (name_1)
+   stage             : FETCH
+   inputStage        : IXSCAN (indexName: name_1)
+   nReturned         : 1
    totalDocsExamined : 1
+   totalKeysExamined : 1
 */
 
 // ---------------------------------------------------------------------
@@ -206,6 +274,8 @@ db.students.countDocuments()
 db.students.getIndexes()
 /* OUTPUT
    10
-   [ { v: 2, key: { _id: 1 }, name: '_id_' },
-     { v: 2, key: { name: 1 }, name: 'name_1' } ]
+   [
+     { v: 2, key: { _id: 1 }, name: '_id_' },
+     { v: 2, key: { name: 1 }, name: 'name_1' }
+   ]
 */
