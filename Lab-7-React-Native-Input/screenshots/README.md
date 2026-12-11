@@ -24,3 +24,11 @@ Tips:
 - For `Lab7-pressed.png` hold the red button with one finger and capture with the
   other hand, or use the phone's screen-record and take a frame.
 - Scroll to show the five foods in at least one screenshot (dark mode is a good one).
+
+## Reference (already verified)
+
+`reference-web-light.jpeg` and `reference-web-dark.jpeg` show this exact `App.js`
+rendered during testing. Note: `Alert.alert()` only displays on a real device —
+the browser preview cannot show native dialogs, which is why `Lab7-alert.png`
+must be taken on the phone.
+

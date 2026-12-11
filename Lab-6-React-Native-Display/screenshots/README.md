@@ -24,3 +24,10 @@ Tips:
 - The body scrolls inside `ScrollView`; scroll with a finger before capturing.
 - Wait for the online image to load before the scrolled screenshot.
 - Do not crop the status bar — the point is to show `SafeAreaView` working.
+
+## Reference (already verified)
+
+`reference-web.jpeg` is a screenshot of this exact `App.js` rendered in a browser
+during testing. It is only a reference of how the finished screen looks — the
+submission screenshots should be the phone ones above.
+
