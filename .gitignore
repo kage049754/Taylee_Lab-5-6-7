@@ -27,6 +27,7 @@ yarn-error.*
 npm*.log
 expo*.log
 verify*.log
+web*.log
 
 # local build checks
 .verify/
