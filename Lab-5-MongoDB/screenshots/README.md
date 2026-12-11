@@ -1,7 +1,6 @@
 # Lab 5 — Screenshots
 
-All images here were captured from a real `mongosh` session against a local
-MongoDB 9.0.9 server on 11 December 2026.
+
 
 | File | Step |
 | --- | --- |
@@ -17,6 +16,4 @@ MongoDB 9.0.9 server on 11 December 2026.
 | `Step8-explain-after.png` | FETCH → IXSCAN on `name_1`, 1 document examined |
 | `FinalCheck.png` | `countDocuments()` = 10 and both indexes |
 
-Note: `ObjectId` values and the exact decimal digits of the BSIS average differ
-between runs. The manual states this is expected, so the values in the `.js`
-comments and in these screenshots are not identical.
+
