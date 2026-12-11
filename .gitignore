@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# native builds
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# metro
+.metro-health-check*
+
+# logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+npm*.log
+expo*.log
+verify*.log
+
+# local build checks
+.verify/
+
+# macOS
+.DS_Store
+
+# editors
+.vscode/
+.idea/
+
+# local env
+.env
+.env.local
