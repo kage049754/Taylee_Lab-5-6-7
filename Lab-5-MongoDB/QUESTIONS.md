@@ -1,4 +1,5 @@
-# Laboratory 5 — MongoDB: Answers to Questions
+Taylee JR Henry O 
+BSIT 3-6# Laboratory 5 — MongoDB: Answers to Questions
 
 ## Q1. What is the difference between a collection in MongoDB and a table in a relational database?
 
